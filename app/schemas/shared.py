@@ -18,28 +18,7 @@ class BasePaginationParams(BaseModel):
     )
 
 
-class BaseSortParams(BaseModel):
-    sort_by: Optional[str] = Field(
-        default=None,
-        description="Field name to sort by (implementation-specific).",
-        examples=["name"],
-    )
-    desc: bool = Field(
-        default=False,
-        description="Sort in descending order when true; ascending when false.",
-        examples=[False],
-    )
-
-
-class BaseFilterParams(BaseModel):
-    q: str | None = Field(
-        default=None,
-        description="Free-text search query applied to supported fields.",
-        examples=["algebra"],
-    )
-
-
-class BaseQueryParams(BasePaginationParams, BaseSortParams):
+class BaseQueryParams(BasePaginationParams):
     pass
 
 

@@ -16,5 +16,6 @@ class TravelProject(Base):
     name: Mapped[str] = mapped_column(String(255), nullable=False)
     description: Mapped[str] = mapped_column(String(255), nullable=True)
     start_date: Mapped[date] = mapped_column(Date, nullable=True)
+    completed: Mapped[bool] = mapped_column(nullable=False, default=False)
     
     places: Mapped[list["TravelPlace"]] = relationship(back_populates="travel_project")

@@ -24,9 +24,6 @@ class BaseService(Generic[ModelType, CreateSchemaType]):
     ) -> PaginatedResponse[ModelType]:
         query = self.repo.query()
 
-        query = self.apply_filters(query, params)
-        query = self.apply_sorting(query, params)
-
         total = query.count()
 
         items = (
@@ -41,19 +38,7 @@ class BaseService(Generic[ModelType, CreateSchemaType]):
             total=total,
             items=items,
         )
-
-    def apply_filters(self, query, params):
-        return query
-
-    def apply_sorting(self, query, params):
-        if params.sort_by:
-            column = getattr(self.repo.model, params.sort_by, None)
-            if column is not None:
-                if params.desc:
-                    column = column.desc()
-                query = query.order_by(column)
-        return query
-
+        
     def get_by_id(self, obj_id: int) -> ModelType:
         obj = self.repo.get(obj_id)
         if not obj:
