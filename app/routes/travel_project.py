@@ -8,6 +8,7 @@ from ..schemas.travel_project import TravelProjectOut, TravelProjectIn, TravelPr
 from ..schemas.travel_place import TravelPlaceOut, TravelPlaceIn, TravelPlaceUpdate
 from ..schemas.shared import PaginatedResponse, BaseQueryParams
 from ..dependencies import get_db
+from ..config import setting
 
 travel_project_router = APIRouter(tags=["travel_project"], prefix="/travel-project")
 
@@ -21,7 +22,7 @@ async def get_travel_projects(
     ids: list[int] = Query(default=None, description="List of travel project IDs to filter by"),
 ):
     async with httpx.AsyncClient() as client:
-        response = await client.get("https://api.artic.edu/api/v1/places", params={"ids": ids})
+        response = await client.get(f"{setting.EXTERNAL_API_BASE_URL}/api/v1/places", params={"ids": ids})
         response.raise_for_status()
         return response.json()
     

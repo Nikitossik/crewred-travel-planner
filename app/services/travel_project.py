@@ -9,6 +9,7 @@ from ..schemas.travel_project import TravelProjectIn, ResourceWithMessages
 from ..schemas.shared import BaseQueryParams, PaginatedResponse
 from .base import BaseService
 from typing import Optional
+from ..config import setting
 
 
 class TravelProjectService(BaseService[TravelProject, TravelProjectIn]):
@@ -65,7 +66,7 @@ class TravelProjectService(BaseService[TravelProject, TravelProjectIn]):
     async def check_places_with_api(self, place_ids: list[int]):
         async with httpx.AsyncClient() as client:
             ids_str = ",".join(map(str, place_ids))
-            response = await client.get("https://api.artic.edu/api/v1/places", params={"ids": ids_str})
+            response = await client.get(f"{setting.EXTERNAL_API_BASE_URL}/api/v1/places", params={"ids": ids_str})
             if response.status_code != 200:
                 return {"existing": [], "missing": place_ids}
     
